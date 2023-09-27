@@ -36,6 +36,9 @@ public class StoreFront {
 		return this.user;
 	}
 	
+	/**
+	 * prints a menu for the user to the console
+	 */
 	public void showMenu()
 	{
 		System.out.println("Balance: $" + user.getMoney());
@@ -45,6 +48,10 @@ public class StoreFront {
 		System.out.println("<4> Quit");
 	}
 	
+	/**
+	 * 
+	 * @param salable
+	 */
 	public void showSalable(SalableProduct salable)
 	{
 		System.out.println("Item ID: " + (salable.getIdentifier()));

@@ -1,5 +1,11 @@
 package milestone1;
 
+/**
+ * 
+ * the SalableProduct class is a parent class contained within the shopping cart class and represents
+ * products for the user to purchase through the InventoryManager class
+ *
+ */
 public class SalableProduct implements Cloneable
 {
 	
@@ -22,13 +28,16 @@ public class SalableProduct implements Cloneable
 		this.description = description;
 		this.price = price;
 		this.quantity = 1;
-		setIdentifier();
+		setIdentifier();	// gives the new object created a unique identifier
 
 	}
 	
+	/**
+	 * this method is called when a new SalableProduct object is created, giving it a unique identifier by incrementing a static total integer
+	 */
 	public void setIdentifier()
 	{
-		total++;
+		total++;	// static integer to keep track of existing salable products
 		this.identifier = total;
 	}
 	
@@ -81,7 +90,5 @@ public class SalableProduct implements Cloneable
 	public void setQuantity(int quantity) {
 		this.quantity = quantity;
 	}
-
-	
 
 }
