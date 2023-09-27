@@ -3,8 +3,12 @@ package milestone1;
 import java.util.Scanner;
 
 import salables.SalableProduct;
+import salables.Weapon;
 
-public class StoreFront {
+/**
+ * this class contains the inventory manager and the user's cart, responsible for displaying the menus and accepting user input
+ */
+public final class StoreFront {
 
 	private InventoryManager invMgr;
 	private ShoppingCart cart;
@@ -18,8 +22,8 @@ public class StoreFront {
 		this.invMgr = new InventoryManager();
 		this.cart = new ShoppingCart();
 		this.user = new User(200);
-		invMgr.addNewProduct(new SalableProduct("Apples", "Red, juicy", 0.99), 10);
-		invMgr.addNewProduct(new SalableProduct("Romaine Lettuce", "Leafy, green", 5.49), 3);
+		invMgr.addNewProduct(new Weapon("Sword", "Sharp, pokey", 9.99, 20), 10);
+		invMgr.addNewProduct(new Weapon("Big Sword", "Newer, better!", 20.99, 15), 3);
 		
 	}
 	
@@ -50,20 +54,6 @@ public class StoreFront {
 		System.out.println("<4> Quit");
 	}
 	
-	/**
-	 * 
-	 * @param salable
-	 */
-	public void showSalable(SalableProduct salable)
-	{
-		System.out.println("Item ID: " + (salable.getIdentifier()));
-		System.out.println("Product Name: " + salable.getName());
-		System.out.println("Description: " + salable.getDescription());
-		System.out.println("Price: $" + salable.getPrice());
-		System.out.println("Quantity: " + salable.getQuantity());
-		System.out.println("------------------------------");
-	}
-	
 	public static void main(String[] args) {
 		
 	Boolean storeOpen = true;	// while this is true, the menu will display and store will run
@@ -83,7 +73,7 @@ public class StoreFront {
 		case 1: 
 			for(int i = 0; i < store.getInvMgr().getInventory().size(); i++)
 			{
-			store.showSalable(store.getInvMgr().getInventory().get(i));
+			store.getInvMgr().getInventory().get(i).showSalable(store.getInvMgr().getInventory().get(i));
 			}
 			System.out.println("Type the number of the item you wish to buy. (0 to exit)");
 			uInput = scn.nextInt();
@@ -91,7 +81,7 @@ public class StoreFront {
 			{
 				break;
 			}
-			else if(store.getInvMgr().getInventory().get(uInput).getQuantity() == 0)
+			else if(store.getInvMgr().getInventory().get(uInput - 1).getQuantity() == 0)
 			{
 				System.out.println("Out of stock.");
 				break;
@@ -110,11 +100,11 @@ public class StoreFront {
 		case 2:
 			for(int i = 0; i < store.cart.getCart().size(); i++)
 			{
-				store.showSalable(store.cart.getCart().get(i));
+				store.getInvMgr().getInventory().get(i).showSalable(store.cart.getCart().get(i));
 			}
 			System.out.println("Type the number of the item you wish to return. (0 to exit)");
-			uInput = (scn.nextInt() - 1); // 1 is subtracted to match cart arraylist index
-			if(uInput == -1)
+			uInput = (scn.nextInt()); // 1 is subtracted to match cart arraylist index
+			if(uInput == 0)
 			{
 				break;
 			}

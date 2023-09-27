@@ -6,7 +6,7 @@ package salables;
  * products for the user to purchase through the InventoryManager class
  *
  */
-public class SalableProduct implements Cloneable
+public abstract class SalableProduct implements Cloneable
 {
 	
 	private String name;
@@ -15,7 +15,7 @@ public class SalableProduct implements Cloneable
 	private int quantity;
 	private int identifier;
 	
-	static int total = 0;
+	static int total = 0;	// counter that tracks every SalableProduct object created
 	
 	
 	/**
@@ -57,6 +57,8 @@ public class SalableProduct implements Cloneable
 			return null;
 		}
 	}
+	
+	public abstract void showSalable(SalableProduct salable);
 	
 	public String getName() {
 		return this.name;

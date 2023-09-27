@@ -1,0 +1,34 @@
+package salables;
+
+/**
+ * child class of SalableProduct, available for purchase in the store
+ */
+public class Armor extends SalableProduct{
+
+	private int durability;
+	
+	/**
+	 * @param name is used to call the non-default SalableProduct constructor
+	 * @param description is used to call the non-default SalableProduct constructor
+	 * @param price is used to call the non-default SalableProduct constructor
+	 */
+	public Armor(String name, String description, double price)
+	{
+		super(name, description, price);
+	}
+	
+	public void showSalable(SalableProduct salable) {
+		System.out.println("ID: " + salable.getIdentifier());
+		System.out.println("Item Name: " + salable.getName());
+		System.out.println("Description: " + salable.getDescription());
+		System.out.println("Damage: " + getDurability());
+		System.out.println("Quantity: " + salable.getQuantity());
+		System.out.println("Price: $" + salable.getPrice());
+		
+	}
+
+	public int getDurability() {
+		return durability;
+	}
+	
+}
