@@ -12,17 +12,21 @@ public class InventoryManager {
 	private ArrayList<SalableProduct> inventory = new ArrayList<SalableProduct>();
 	
 	/**
-	 * @param just takes a salable parameter and adds it to the store's inventory
+	 * 
+	 * @param salable takes a salable parameter and adds it to the store's inventory
+	 * @param quantity sets the quantity of the salable parameter that was added using this method
 	 */
 	public void addNewProduct(SalableProduct salable, int quantity)
 	{
-		salable.setQuantity(quantity);
-		inventory.add(salable);
+		salable.setQuantity(quantity);	// sets quantity of the salableProduct
+		inventory.add(salable);	// adds the parameter to the inventoryManager's inventory
 	}
 	
 	/**
-	 * @param takes an index parameter to know which salable to clone
-	 * @return returns the cloned version of the salable so that it can be placed into cart
+	 * 
+	 * @param idx takes an index parameter to know which salable to retrieve from the inventoryManager's inventory
+	 * @return	the salable returned is a clone of the one retrieved using the index parameter so that the changes made to it in the
+	 * shoppingCart do not affect the version in the inventoryManager
 	 */
 	public SalableProduct removeProduct(int idx)
 	{
@@ -36,7 +40,7 @@ public class InventoryManager {
 	
 	/**
 	 * 
-	 * @param takes a salable parameter, runs through a loop and checks if name is same as one of the products in the store
+	 * @param salable takes a salableProduct parameter, runs through a loop and checks if name is same as one of the products in the store
 	 * if it is, then it raises the quantity of that item by 1.
 	 */
 	public void returnProduct(SalableProduct salable)
