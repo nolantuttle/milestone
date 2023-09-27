@@ -27,6 +27,9 @@ public class Armor extends SalableProduct{
 		
 	}
 
+	/**
+	 * @return returns the member variable durability
+	 */
 	public int getDurability() {
 		return durability;
 	}

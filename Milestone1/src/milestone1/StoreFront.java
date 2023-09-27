@@ -27,16 +27,25 @@ public final class StoreFront {
 		
 	}
 	
+	/**
+	 * @return returns the member variable invMgr of class type InventoryManager
+	 */
 	public InventoryManager getInvMgr()
 	{
 		return this.invMgr;
 	}
 	
+	/**
+	 * @return returns the member variable cart
+	 */
 	public ShoppingCart getCart()
 	{
 		return this.cart;
 	}
 	
+	/**
+	 * @return returns the member variable user
+	 */
 	public User getUser()
 	{
 		return this.user;
@@ -97,7 +106,7 @@ public final class StoreFront {
 		*  variable of the user. when an input is given, a method for deleting the item from the cart is run as well as a
 		*  method for adding +1 to the quantity of that identical item in the store which is matched by name
 		*/
-		case 2:
+		case 2:	// TODO fix the out of bounds error when store.cart size is larger than 2
 			for(int i = 0; i < store.cart.getCart().size(); i++)
 			{
 				store.getInvMgr().getInventory().get(i).showSalable(store.cart.getCart().get(i));

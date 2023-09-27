@@ -9,7 +9,7 @@ public class ShoppingCart
 	private ArrayList<SalableProduct> cart = new ArrayList<SalableProduct>();
 	
 	/**
-	 * @param just takes a salable parameter and adds it to cart arraylist
+	 * @param salable adds a new SalableProduct to the cart ArrayList
 	 */
 	public void addToCart(SalableProduct salable)
 	{
@@ -17,7 +17,7 @@ public class ShoppingCart
 	}
 	
 	/**
-	 * @param just takes a salable parameter and removes it from cart arraylist
+	 * @param salable removes a SalableProduct to the cart ArrayList
 	 */
 	public void removeFromCart(SalableProduct salable)
 	{
@@ -25,7 +25,6 @@ public class ShoppingCart
 	}
 	
 	/**
-	 * 
 	 * @return this method iterates through all items in the cart, multiplies their price by the quantity and
 	 * returns a total price as a double.
 	 */
@@ -40,7 +39,6 @@ public class ShoppingCart
 	}
 	
 	/**
-	 * Getter method for cart
 	 * @return Returns the member variable cart
 	 */
 	public ArrayList<SalableProduct> getCart() {

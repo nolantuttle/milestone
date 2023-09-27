@@ -27,6 +27,9 @@ public class Health extends SalableProduct {
 		
 	}
 
+	/**
+	 * @return returns the member variable hp as an int
+	 */
 	public int getHp() {
 		return hp;
 	}

@@ -19,11 +19,14 @@ public abstract class SalableProduct implements Cloneable
 	
 	
 	/**
-	 * non-default constructor
+	 * non-default SalableProduct constructor, used by inherited classes Weapon, Armor, and Health
+	 * @param name	defines name member variable
+	 * @param description defines description member variable
+	 * @param price defines price member variable
 	 */
 	public SalableProduct(String name, String description, double price)
 	{
-		super();
+		super();	
 		this.name = name;
 		this.description = description;
 		this.price = price;
