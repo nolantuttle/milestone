@@ -50,6 +50,10 @@ public class InventoryManager {
 		}
 	}
 
+	/**
+	 * 
+	 * @return returns inventory member variable
+	 */
 	public ArrayList<SalableProduct> getInventory() {
 		return inventory;
 	}
