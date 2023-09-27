@@ -11,10 +11,12 @@ public class Armor extends SalableProduct{
 	 * @param name is used to call the non-default SalableProduct constructor
 	 * @param description is used to call the non-default SalableProduct constructor
 	 * @param price is used to call the non-default SalableProduct constructor
+	 * @param durability is used to set the member variable of Armor
 	 */
-	public Armor(String name, String description, double price)
+	public Armor(String name, String description, double price, int durability)
 	{
 		super(name, description, price);
+		this.durability = durability;
 	}
 	
 	public void showSalable(SalableProduct salable) {

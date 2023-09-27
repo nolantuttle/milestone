@@ -2,7 +2,7 @@ package milestone1;
 
 import java.util.Scanner;
 
-import salables.SalableProduct;
+import salables.Armor;
 import salables.Weapon;
 
 /**
@@ -24,6 +24,7 @@ public final class StoreFront {
 		this.user = new User(200);
 		invMgr.addNewProduct(new Weapon("Sword", "Sharp, pokey", 9.99, 20), 10);
 		invMgr.addNewProduct(new Weapon("Big Sword", "Newer, better!", 20.99, 15), 3);
+		invMgr.addNewProduct(new Armor("Copper Hauberk", "Very shiny, but very soft", 50.00, 8), 2);
 		
 	}
 	
@@ -63,6 +64,9 @@ public final class StoreFront {
 		System.out.println("<4> Quit");
 	}
 	
+	/**
+	 * @param args main method
+	 */
 	public static void main(String[] args) {
 		
 	Boolean storeOpen = true;	// while this is true, the menu will display and store will run
@@ -79,7 +83,7 @@ public final class StoreFront {
 		 *  for the first case, the store inventory is looped through showing all items. an input is accepted
 		 *  and matched with an index in the inventorymanager's inventory to add to cart
 		 */
-		case 1: 
+		case 1: // when the user inputs 1 after showMenu() is called,
 			for(int i = 0; i < store.getInvMgr().getInventory().size(); i++)
 			{
 			store.getInvMgr().getInventory().get(i).showSalable(store.getInvMgr().getInventory().get(i));
@@ -109,7 +113,7 @@ public final class StoreFront {
 		case 2:	// TODO fix the out of bounds error when store.cart size is larger than 2
 			for(int i = 0; i < store.cart.getCart().size(); i++)
 			{
-				store.getInvMgr().getInventory().get(i).showSalable(store.cart.getCart().get(i));
+				store.getCart().getCart().get(i).showSalable(store.cart.getCart().get(i));
 			}
 			System.out.println("Type the number of the item you wish to return. (0 to exit)");
 			uInput = (scn.nextInt()); // 1 is subtracted to match cart arraylist index
@@ -125,18 +129,23 @@ public final class StoreFront {
 			}
 			break;
 			
-		case 3:
+		case 3:	// when the user inputs 3 after showMenu() is called,
+			if((store.user.getMoney() - store.cart.checkout()) >= 0)
+			{
+				store.user.setMoney(store.user.getMoney() - store.cart.checkout());
+				break;
+			}
+			else
+			{
+				System.out.println("Insufficient funds");
+				break;
+			}
 			
-			store.user.setMoney(store.user.getMoney() - store.cart.checkout());
-			break;
 		
 		case 4: storeOpen = false;
 			scn.close();
 		}
 	} while(storeOpen);
-	
-	
-	
 	}
 	
 	

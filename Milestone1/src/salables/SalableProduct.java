@@ -61,37 +61,63 @@ public abstract class SalableProduct implements Cloneable
 		}
 	}
 	
+	/**
+	 * @param salable used by class that inherits the method to display that SalableProduct along
+	 * with its unique member variables
+	 */
 	public abstract void showSalable(SalableProduct salable);
-	
+	/**
+	 * @return returns the member variable name
+	 */
 	public String getName() {
 		return this.name;
 	}
+	/**
+	 * @return returns the member variable description
+	 */
 	public String getDescription() {
 		return this.description;
 	}
+	/**
+	 * @return returns the member variable price
+	 */
 	public double getPrice() {
 		return this.price;
 	}
+	/**
+	 * @return returns the member variable quantity
+	 */
 	public int getQuantity() {
 		return this.quantity;
 	}
+	/**
+	 * @return returns the member variable identifier
+	 */
 	public int getIdentifier()
 	{
 		return this.identifier;
 	}
-
+	/**
+	 * @param name uses the parameter given to update the name member variable
+	 */
 	public void setName(String name) {
 		this.name = name;
 	}
-
+	/**
+	 * @param description uses the parameter given to update the description member variable
+	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}
-
+	/**
+	 * @param price uses the parameter given to update the price member variable
+	 */
 	public void setPrice(double price) {
 		this.price = price;
 	}
-
+	/**
+	 * @param quantity uses the parameter given to update the quantity member variable
+	 */
 	public void setQuantity(int quantity) {
 		this.quantity = quantity;
 	}

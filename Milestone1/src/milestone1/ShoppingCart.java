@@ -4,6 +4,9 @@ import java.util.ArrayList;
 
 import salables.SalableProduct;
 
+/**
+ * Stores an ArrayList for all of the user's SalableProducts
+ */
 public class ShoppingCart 
 {
 	private ArrayList<SalableProduct> cart = new ArrayList<SalableProduct>();

@@ -1,5 +1,8 @@
 package milestone1;
 
+/**
+ * just a class to hold money for the user, can be manipulated by the user through the StoreFront class
+ */
 public class User {
 
 	private double money;
