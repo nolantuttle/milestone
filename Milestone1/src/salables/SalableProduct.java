@@ -1,4 +1,4 @@
-package milestone1;
+package salables;
 
 /**
  * 

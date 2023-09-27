@@ -2,6 +2,8 @@ package milestone1;
 
 import java.util.Scanner;
 
+import salables.SalableProduct;
+
 public class StoreFront {
 
 	private InventoryManager invMgr;

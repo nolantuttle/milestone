@@ -2,6 +2,8 @@ package milestone1;
 
 import java.util.ArrayList;
 
+import salables.SalableProduct;
+
 public class ShoppingCart 
 {
 	private ArrayList<SalableProduct> cart = new ArrayList<SalableProduct>();

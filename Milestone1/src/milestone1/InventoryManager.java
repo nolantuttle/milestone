@@ -2,6 +2,8 @@ package milestone1;
 
 import java.util.ArrayList;
 
+import salables.SalableProduct;
+
 /**
  * 
  * @author try to create correct logic for quantity math when messing with salables
