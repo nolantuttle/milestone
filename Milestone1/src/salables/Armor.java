@@ -19,11 +19,14 @@ public class Armor extends SalableProduct{
 		this.durability = durability;
 	}
 	
+	/**
+	 * abstracted method from SalableProduct to display all member variables in a menu
+	 */
 	public void showSalable(SalableProduct salable) {
 		System.out.println("ID: " + salable.getIdentifier());
 		System.out.println("Item Name: " + salable.getName());
 		System.out.println("Description: " + salable.getDescription());
-		System.out.println("Damage: " + getDurability());
+		System.out.println("Durability: " + getDurability());
 		System.out.println("Quantity: " + salable.getQuantity());
 		System.out.println("Price: $" + salable.getPrice());
 		

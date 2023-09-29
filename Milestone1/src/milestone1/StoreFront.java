@@ -3,6 +3,7 @@ package milestone1;
 import java.util.Scanner;
 
 import salables.Armor;
+import salables.Health;
 import salables.Weapon;
 
 /**
@@ -24,7 +25,8 @@ public final class StoreFront {
 		this.user = new User(200);
 		invMgr.addNewProduct(new Weapon("Sword", "Sharp, pokey", 9.99, 20), 10);
 		invMgr.addNewProduct(new Weapon("Big Sword", "Newer, better!", 20.99, 15), 3);
-		invMgr.addNewProduct(new Armor("Copper Hauberk", "Very shiny, but very soft", 50.00, 8), 2);
+		invMgr.addNewProduct(new Armor("Copper Chainmail", "Very shiny, but very soft", 50.00, 8), 2);
+		invMgr.addNewProduct(new Health("Small Heart", "Restores barely enough hearts", 15.00, 2), 4);
 		
 	}
 	
@@ -57,7 +59,8 @@ public final class StoreFront {
 	 */
 	public void showMenu()
 	{
-		System.out.println("Balance: $" + user.getMoney());
+		System.out.printf("%s %2$.2f", "Balance: $",user.getMoney());
+		System.out.println();
 		System.out.println("<1> Shop in the store");
 		System.out.println("<2> See items in cart/return");
 		System.out.println("<3> Checkout items in cart");
@@ -75,8 +78,8 @@ public final class StoreFront {
 	do
 	{
 		store.showMenu();
-		Scanner scn = new Scanner(System.in);
-		int uInput = scn.nextInt();
+		Scanner scn = new Scanner(System.in);	// scn is the Scanner object for user input
+		int uInput = scn.nextInt();	// uInput is the variable used for what the user types in
 		switch(uInput)
 		{
 		/**
@@ -113,6 +116,9 @@ public final class StoreFront {
 		case 2:	// TODO fix the out of bounds error when store.cart size is larger than 2
 			for(int i = 0; i < store.cart.getCart().size(); i++)
 			{
+				System.out.println("---------------------");
+				System.out.println("ITEM NUMBER: #" + i);
+				System.out.println("---------------------");
 				store.getCart().getCart().get(i).showSalable(store.cart.getCart().get(i));
 			}
 			System.out.println("Type the number of the item you wish to return. (0 to exit)");
@@ -123,11 +129,12 @@ public final class StoreFront {
 			}
 			else
 			{
-				// calls a return product method to give the store back the item and then removes it from the cart
-				store.getInvMgr().returnProduct(store.invMgr.getInventory().get(uInput));
-				store.cart.removeFromCart(store.cart.getCart().get(uInput));
+				// 1 is subtracted from uInput to match the cart's ArrayList indexes
+				store.getInvMgr().returnProduct(store.cart.getCart().get(uInput - 1));	// calls a return product method to give the InventoryManager back the item
+				store.cart.removeFromCart(store.cart.getCart().get(uInput - 1));	// removes the item from StoreFront's cart
+				break;
 			}
-			break;
+			
 			
 		case 3:	// when the user inputs 3 after showMenu() is called,
 			if((store.user.getMoney() - store.cart.checkout()) >= 0)
@@ -135,7 +142,7 @@ public final class StoreFront {
 				store.user.setMoney(store.user.getMoney() - store.cart.checkout());
 				break;
 			}
-			else
+			else // if the user class has less money than 0 when total is subtracted from their balance
 			{
 				System.out.println("Insufficient funds");
 				break;
@@ -144,6 +151,9 @@ public final class StoreFront {
 		
 		case 4: storeOpen = false;
 			scn.close();
+		
+		default:
+			System.out.println("Invalid option, please try again.");
 		}
 	} while(storeOpen);
 	}

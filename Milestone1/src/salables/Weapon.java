@@ -21,7 +21,7 @@ public class Weapon extends SalableProduct {
 	}
 
 	/**
-	 * abstracted method from SalableProduct
+	 * abstracted method from SalableProduct to display all member variables in a menu
 	 */
 	public void showSalable(SalableProduct salable) {
 		System.out.println("ID: " + salable.getIdentifier());

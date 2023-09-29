@@ -11,17 +11,22 @@ public class Health extends SalableProduct {
 	 * @param name is used to call the non-default SalableProduct constructor
 	 * @param description is used to call the non-default SalableProduct constructor
 	 * @param price is used to call the non-default SalableProduct constructor
+	 * @param hp is used to set the member variable hp
 	 */
-	public Health(String name, String description, double price)
+	public Health(String name, String description, double price, int hp)
 	{
 		super(name, description, price);
+		this.hp = hp;
 	}
 	
+	/**
+	 * abstracted method from SalableProduct to display all member variables in a menu
+	 */
 	public void showSalable(SalableProduct salable) {
 		System.out.println("ID: " + salable.getIdentifier());
 		System.out.println("Item Name: " + salable.getName());
 		System.out.println("Description: " + salable.getDescription());
-		System.out.println("Damage: " + getHp());
+		System.out.println("Health: +" + getHp());
 		System.out.println("Quantity: " + salable.getQuantity());
 		System.out.println("Price: $" + salable.getPrice());
 		
