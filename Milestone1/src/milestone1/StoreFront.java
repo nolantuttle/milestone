@@ -23,10 +23,13 @@ public final class StoreFront {
 		this.invMgr = new InventoryManager();
 		this.cart = new ShoppingCart();
 		this.user = new User(200);
+		// hard-coded StoreFront inventoryManager population
 		invMgr.addNewProduct(new Weapon("Sword", "Sharp, pokey", 9.99, 20), 10);
-		invMgr.addNewProduct(new Weapon("Big Sword", "Newer, better!", 20.99, 15), 3);
-		invMgr.addNewProduct(new Armor("Copper Chainmail", "Very shiny, but very soft", 50.00, 8), 2);
+		invMgr.addNewProduct(new Weapon("Big Sword", "Newer, better!", 23.99, 15), 3);
+		invMgr.addNewProduct(new Armor("Copper Chainmail", "Very shiny!", 50.00, 8), 2);
+		invMgr.addNewProduct(new Armor("Leather Pants", "Gets the job done", 27.49, 3), 4);
 		invMgr.addNewProduct(new Health("Small Heart", "Restores barely enough hearts", 15.00, 2), 4);
+		invMgr.addNewProduct(new Health("Big Heart", "Pretty great!", 76.99, 13), 1);
 		
 	}
 	
@@ -77,6 +80,10 @@ public final class StoreFront {
 	
 	do
 	{
+		System.out.println("-----------------------------");
+		System.out.println("Welcome to Nolan's Store Front!");	// Welcome message
+		System.out.println("-----------------------------");
+		
 		store.showMenu();
 		Scanner scn = new Scanner(System.in);	// scn is the Scanner object for user input
 		int uInput = scn.nextInt();	// uInput is the variable used for what the user types in
@@ -90,6 +97,7 @@ public final class StoreFront {
 			for(int i = 0; i < store.getInvMgr().getInventory().size(); i++)
 			{
 			store.getInvMgr().getInventory().get(i).showSalable(store.getInvMgr().getInventory().get(i));
+			System.out.println("-----------------------------");
 			}
 			System.out.println("Type the number of the item you wish to buy. (0 to exit)");
 			uInput = scn.nextInt();
@@ -113,11 +121,11 @@ public final class StoreFront {
 		*  variable of the user. when an input is given, a method for deleting the item from the cart is run as well as a
 		*  method for adding +1 to the quantity of that identical item in the store which is matched by name
 		*/
-		case 2:	// TODO fix the out of bounds error when store.cart size is larger than 2
+		case 2:
 			for(int i = 0; i < store.cart.getCart().size(); i++)
 			{
 				System.out.println("---------------------");
-				System.out.println("ITEM NUMBER: #" + i);
+				System.out.println("ITEM NUMBER: #" + (i + 1));
 				System.out.println("---------------------");
 				store.getCart().getCart().get(i).showSalable(store.cart.getCart().get(i));
 			}

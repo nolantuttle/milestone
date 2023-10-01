@@ -66,6 +66,7 @@ public abstract class SalableProduct implements Cloneable
 	 * with its unique member variables
 	 */
 	public abstract void showSalable(SalableProduct salable);
+	
 	/**
 	 * @return returns the member variable name
 	 */
