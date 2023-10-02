@@ -81,7 +81,6 @@ public final class StoreFront {
 	System.out.println("-----------------------------");
 	System.out.println("Welcome to Nolan's Store Front!");	// Welcome message
 	System.out.println("-----------------------------");
-	
 	do
 	{
 		
