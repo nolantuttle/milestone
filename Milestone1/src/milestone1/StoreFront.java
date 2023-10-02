@@ -105,14 +105,15 @@ public final class StoreFront {
 			{
 				break;
 			}
-			else if(store.getInvMgr().getInventory().get(uInput - 1).getQuantity() == 0)
+			else if(store.getInvMgr().getInventory().get(uInput - 1).getQuantity() == 0)	// this checks if the store has no quantity of the item
 			{
-				System.out.println("Out of stock.");
+				System.out.println("Out of stock.");	// error message
 				break;
 			}
 			else
 			{
-				store.cart.addToCart(store.getInvMgr().removeProduct(uInput - 1));
+				store.cart.addToCart(store.getInvMgr().removeProduct(uInput - 1));	// removes the product from the inventoryManager at the correct index
+				// also adds the item to user's cart
 			}
 			
 			break;
@@ -127,7 +128,7 @@ public final class StoreFront {
 				System.out.println("---------------------");
 				System.out.println("ITEM NUMBER: #" + (i + 1));
 				System.out.println("---------------------");
-				store.getCart().getCart().get(i).showSalable(store.cart.getCart().get(i));
+				store.getCart().getCart().get(i).showSalable(store.cart.getCart().get(i));	// displays salable with specific sub-class attributes
 			}
 			System.out.println("Type the number of the item you wish to return. (0 to exit)");
 			uInput = (scn.nextInt()); // 1 is subtracted to match cart arraylist index
