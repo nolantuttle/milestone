@@ -78,11 +78,11 @@ public final class StoreFront {
 	Boolean storeOpen = true;	// while this is true, the menu will display and store will run
 	StoreFront store = new StoreFront();
 	
+	System.out.println("-----------------------------");
+	System.out.println("Welcome to Nolan's Store Front!");	// Welcome message
+	System.out.println("-----------------------------");
 	do
 	{
-		System.out.println("-----------------------------");
-		System.out.println("Welcome to Nolan's Store Front!");	// Welcome message
-		System.out.println("-----------------------------");
 		
 		store.showMenu();
 		Scanner scn = new Scanner(System.in);	// scn is the Scanner object for user input
