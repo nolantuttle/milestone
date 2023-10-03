@@ -159,8 +159,10 @@ public final class StoreFront {
 			}
 			
 		
-		case 4: storeOpen = false;
+		case 4: 
+			storeOpen = false;
 			scn.close();
+			break;
 		
 		default:
 			System.out.println("Invalid option, please try again.");
