@@ -9,11 +9,11 @@ package salables;
 public abstract class SalableProduct implements Cloneable
 {
 	
-	private String name;
-	private String description;
-	private double price;
-	private int quantity;
-	private int identifier;
+	protected String name;
+	protected String description;
+	protected double price;
+	protected int quantity;
+	protected int identifier;
 	
 	static int total = 0;	// counter that tracks every SalableProduct object created
 	
@@ -24,13 +24,13 @@ public abstract class SalableProduct implements Cloneable
 	 * @param description defines description member variable
 	 * @param price defines price member variable
 	 */
-	public SalableProduct(String name, String description, double price)
+	public SalableProduct(String name, String description, double price, int quantity)
 	{
 		super();	
 		this.name = name;
 		this.description = description;
 		this.price = price;
-		this.quantity = 1;
+		this.quantity = quantity;
 		setIdentifier();	// gives the new object created a unique identifier
 
 	}

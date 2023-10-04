@@ -14,9 +14,9 @@ public class Weapon extends SalableProduct {
 	 * @param damage is used to set the member variable of Weapon
 	 */
 	
-	public Weapon(String name, String description, double price, int damage)
+	public Weapon(String name, String description, double price, int quantity, int damage)
 	{
-		super(name, description, price);
+		super(name, description, price, quantity);
 		this.damage = damage;
 	}
 

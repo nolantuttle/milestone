@@ -16,21 +16,16 @@ public final class StoreFront {
 	private User user;
 	
 	/**
-	 * default initializes itself with some items for testing purposes. the last parameter determines quantity
+	 * @return returns an integer for later error return implementation
 	 */
-	public StoreFront()
+	public int initialize()
 	{
 		this.invMgr = new InventoryManager();
+		invMgr.initialize();
 		this.cart = new ShoppingCart();
 		this.user = new User(200);
 		// hard-coded StoreFront inventoryManager population
-		invMgr.addNewProduct(new Weapon("Sword", "Sharp, pokey", 9.99, 20), 10);
-		invMgr.addNewProduct(new Weapon("Big Sword", "Newer, better!", 23.99, 15), 3);
-		invMgr.addNewProduct(new Armor("Copper Chainmail", "Very shiny!", 50.00, 8), 2);
-		invMgr.addNewProduct(new Armor("Leather Pants", "Gets the job done", 27.49, 3), 4);
-		invMgr.addNewProduct(new Health("Small Heart", "Restores barely enough hearts", 15.00, 2), 4);
-		invMgr.addNewProduct(new Health("Big Heart", "Pretty great!", 76.99, 13), 1);
-		
+		return 0;
 	}
 	
 	/**
@@ -76,7 +71,8 @@ public final class StoreFront {
 	public static void main(String[] args) {
 		
 	Boolean storeOpen = true;	// while this is true, the menu will display and store will run
-	StoreFront store = new StoreFront();
+	StoreFront store = new StoreFront();	
+	store.initialize();	// defines all member variables and populates cart with some salables
 	
 	System.out.println("-----------------------------");
 	System.out.println("Welcome to Nolan's Store Front!");	// Welcome message
@@ -150,6 +146,7 @@ public final class StoreFront {
 			if((store.user.getMoney() - store.cart.checkout()) >= 0)
 			{
 				store.user.setMoney(store.user.getMoney() - store.cart.checkout());
+				store.cart.getCart().clear();
 				break;
 			}
 			else // if the user class has less money than 0 when total is subtracted from their balance
