@@ -24,7 +24,6 @@ public final class StoreFront {
 		invMgr.initialize();
 		this.cart = new ShoppingCart();
 		this.user = new User(200);
-		// hard-coded StoreFront inventoryManager population
 		return 0;
 	}
 	
@@ -96,7 +95,7 @@ public final class StoreFront {
 			store.getInvMgr().getInventory().get(i).showSalable(store.getInvMgr().getInventory().get(i));
 			System.out.println("-----------------------------");
 			}
-			System.out.println("Type the number of the item you wish to buy. (0 to exit)");
+			System.out.println("Type the ID of the item you wish to buy. (0 to exit)");
 			uInput = scn.nextInt();
 			if(uInput == 0)
 			{
@@ -109,7 +108,8 @@ public final class StoreFront {
 			}
 			else
 			{
-				store.cart.addToCart(store.getInvMgr().removeProduct(uInput - 1));	// removes the product from the inventoryManager at the correct index
+				// FIXME figure out how to increment the quantity instead of adding a new salable to user's cart
+				store.cart.addToCart(store.getInvMgr().removeStoreProduct(uInput - 1));	// removes the product from the inventoryManager at the correct index
 				// also adds the item to user's cart
 			}
 			
@@ -122,24 +122,25 @@ public final class StoreFront {
 		case 2:
 			for(int i = 0; i < store.cart.getCart().size(); i++)
 			{
-				System.out.println("---------------------");
-				System.out.println("ITEM NUMBER: #" + (i + 1));
-				System.out.println("---------------------");
 				store.getCart().getCart().get(i).showSalable(store.cart.getCart().get(i));	// displays salable with specific sub-class attributes
 			}
-			System.out.println("Type the number of the item you wish to return. (0 to exit)");
+			System.out.println("Type the ID of the item you wish to return. (0 to exit)");
 			uInput = (scn.nextInt()); // 1 is subtracted to match cart arraylist index
 			if(uInput == 0)
 			{
 				break;
 			}
-			else
+			
+			for(int i = 0; i < store.cart.getCart().size(); i++)
 			{
-				// 1 is subtracted from uInput to match the cart's ArrayList indexes
-				store.getInvMgr().returnProduct(store.cart.getCart().get(uInput - 1));	// calls a return product method to give the InventoryManager back the item
-				store.cart.removeFromCart(store.cart.getCart().get(uInput - 1));	// removes the item from StoreFront's cart
-				break;
+				if (store.getInvMgr().getInventory().get(i).getIdentifier() == (i+1)) // identifier for salables starts at 1, so index needs extra 1
+				{
+					store.getInvMgr().addStoreProduct(store.cart.getCart().get(i));	// calls the addStoreProduct method which will compare the store's items and increment the correct one
+					store.cart.removeFromCart(store.cart.getCart().get(i));	// removes the item from StoreFront's cart
+				}
 			}
+				
+				break;
 			
 			
 		case 3:	// when the user inputs 3 after showMenu() is called,

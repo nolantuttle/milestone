@@ -6,7 +6,7 @@ package salables;
  * products for the user to purchase through the InventoryManager class
  *
  */
-public abstract class SalableProduct implements Cloneable
+public abstract class SalableProduct implements Cloneable, Comparable<SalableProduct>
 {
 	
 	protected String name;
@@ -121,6 +121,19 @@ public abstract class SalableProduct implements Cloneable
 	 */
 	public void setQuantity(int quantity) {
 		this.quantity = quantity;
+	}
+	
+	/**
+	 */
+	@Override
+	public int compareTo(SalableProduct o)
+	{
+		int value = this.name.compareToIgnoreCase(o.name);
+		if(value == 0)
+		{
+			return this.description.compareToIgnoreCase(o.description);
+		}
+		return 1;
 	}
 
 }

@@ -7,7 +7,7 @@ import salables.SalableProduct;
 /**
  * Stores an ArrayList for all of the user's SalableProducts
  */
-public class ShoppingCart 
+public class ShoppingCart
 {
 	private ArrayList<SalableProduct> cart = new ArrayList<SalableProduct>();
 	
@@ -16,7 +16,23 @@ public class ShoppingCart
 	 */
 	public void addToCart(SalableProduct salable)
 	{
-		cart.add(salable);
+		for(int i = 0; i < this.cart.size(); i++)
+		{
+			if(this.cart.get(i).compareTo(salable) == 0)	// 1 is true when using overidden compareTo
+			{
+				this.cart.get(i).setQuantity(this.cart.get(i).getQuantity() + 1);
+				return;
+			}
+		}
+		
+		if(this.cart.isEmpty())	// this if statement checks to see if the cart is 0 (just created)
+		{
+			this.cart.add(salable);	// this adds the parameter into the empty cart so this method has something to use compareTo on
+			return;
+		}
+		
+		// default case
+		this.cart.add(salable);
 	}
 	
 	/**
@@ -24,7 +40,14 @@ public class ShoppingCart
 	 */
 	public void removeFromCart(SalableProduct salable)
 	{
-		cart.remove(salable);
+		if (salable.getQuantity() > 1)
+		{
+			salable.setQuantity(salable.getQuantity() - 1);
+		}
+		else
+		{
+			cart.remove(salable);
+		}
 	}
 	
 	/**
