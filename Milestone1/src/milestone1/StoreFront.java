@@ -30,7 +30,7 @@ public final class StoreFront {
 	/**
 	 * @return returns the member variable invMgr of class type InventoryManager
 	 */
-	public InventoryManager getInvMgr()
+	public InventoryManager getInventoryManager()
 	{
 		return this.invMgr;
 	}
@@ -51,18 +51,6 @@ public final class StoreFront {
 		return this.user;
 	}
 	
-	/**
-	 * prints a menu for the user to the console
-	 */
-	public void showMenu()
-	{
-		System.out.printf("%s %2$.2f", "Balance: $",user.getMoney());
-		System.out.println();
-		System.out.println("<1> Shop in the store");
-		System.out.println("<2> See items in cart/return");
-		System.out.println("<3> Checkout items in cart");
-		System.out.println("<4> Quit");
-	}
 	
 	/**
 	 * @param args main method
@@ -82,68 +70,89 @@ public final class StoreFront {
 		
 		store.showMenu();
 		Scanner scn = new Scanner(System.in);	// scn is the Scanner object for user input
-		int uInput = scn.nextInt();	// uInput is the variable used for what the user types in
-		switch(uInput)
+		int userInput = scn.nextInt();	// this variable keeps track of the user's product selection
+		int userQuantityInput;	// this variable keeps track of the quantity the user wants to return/receive
+		switch(userInput)
 		{
 		/**
 		 *  for the first case, the store inventory is looped through showing all items. an input is accepted
 		 *  and matched with an index in the inventorymanager's inventory to add to cart
 		 */
 		case 1: // when the user inputs 1 after showMenu() is called,
-			for(int i = 0; i < store.getInvMgr().getInventory().size(); i++)
+			clearConsole();
+			for(int i = 0; i < store.getInventoryManager().getInventory().size(); i++)	// this loop displays the whole store's inventory
 			{
-			store.getInvMgr().getInventory().get(i).showSalable(store.getInvMgr().getInventory().get(i));
+			store.getInventoryManager().getInventory().get(i).showSalable(store.getInventoryManager().getInventory().get(i));
 			System.out.println("-----------------------------");
 			}
+			
 			System.out.println("Type the ID of the item you wish to buy. (0 to exit)");
-			uInput = scn.nextInt();
-			if(uInput == 0)
+			userInput = scn.nextInt();	// gets numerical input from the user
+			
+			if(userInput == 0)
 			{
-				break;
-			}
-			else if(store.getInvMgr().getInventory().get(uInput - 1).getQuantity() == 0)	// this checks if the store has no quantity of the item
-			{
-				System.out.println("Out of stock.");	// error message
-				break;
-			}
-			else
-			{
-				// FIXME figure out how to increment the quantity instead of adding a new salable to user's cart
-				store.cart.addToCart(store.getInvMgr().removeStoreProduct(uInput - 1));	// removes the product from the inventoryManager at the correct index
-				// also adds the item to user's cart
+				break;	// case for if user wants to exit this menu
 			}
 			
+			System.out.println("Type the quantity of product you wish to buy. ");
+			userQuantityInput = scn.nextInt();
+			// this runs when the userInput given does not match an available index in the inventory
+			if(userInput < 0 || userInput > store.getInventoryManager().getInventory().size())
+			{
+				System.out.println("The ID you entered is invalid.");
+				System.out.println();
+			}
+			// when this following method returns the inventory product instead of what the user wanted, 
+			// either no product is available or the user tries to take too much quantity
+			else if(store.getInventoryManager().getInventory().get(userInput-1).getQuantity() < userQuantityInput)	
+			{
+				if(store.getInventoryManager().getInventory().get(userInput-1).getQuantity() == 0)
+				{
+					System.out.println("Out of stock");
+				}
+				else
+				{
+					System.out.println("Not enough product available.");
+				}
+				break;
+	
+			}
+			// this only runs if no errors occur, meaning the user got an available product and it is not out of stock and the quantity wanted is available
+			else
+			{
+				store.cart.addToCart(store.getInventoryManager().removeStoreProduct((userInput - 1), userQuantityInput));	
+				// removes the product from the inventoryManager at the correct index (userInput - 1)
+				// also adds the correct quantity of the item to user's cart (userQuantityInput)
+				break;
+			}
 			break;
+			
 		/**
 		*  for this case, it is a replica of the first case except it loops through the carts inventory which is a member
 		*  variable of the user. when an input is given, a method for deleting the item from the cart is run as well as a
 		*  method for adding +1 to the quantity of that identical item in the store which is matched by name
 		*/
 		case 2:
+			clearConsole();
 			for(int i = 0; i < store.cart.getCart().size(); i++)
 			{
 				store.getCart().getCart().get(i).showSalable(store.cart.getCart().get(i));	// displays salable with specific sub-class attributes
 			}
+			System.out.println("-----------------------------");
 			System.out.println("Type the ID of the item you wish to return. (0 to exit)");
-			uInput = (scn.nextInt()); // 1 is subtracted to match cart arraylist index
-			if(uInput == 0)
+			userInput = (scn.nextInt()); // 1 is subtracted to match cart arraylist index
+			if(userInput == 0)
 			{
 				break;
 			}
 			
-			for(int i = 0; i < store.cart.getCart().size(); i++)
-			{
-				if (store.getInvMgr().getInventory().get(i).getIdentifier() == (i+1)) // identifier for salables starts at 1, so index needs extra 1
-				{
-					store.getInvMgr().addStoreProduct(store.cart.getCart().get(i));	// calls the addStoreProduct method which will compare the store's items and increment the correct one
-					store.cart.removeFromCart(store.cart.getCart().get(i));	// removes the item from StoreFront's cart
-				}
-			}
-				
-				break;
+			// FIXME RETURNS BOTH PRODUCTS, WRONG QUANTITY MATH
+			store.invMgr.addStoreProduct(store.cart.removeFromCart(userInput - 1));
+			clearConsole();
 			
 			
 		case 3:	// when the user inputs 3 after showMenu() is called,
+			clearConsole();
 			if((store.user.getMoney() - store.cart.checkout()) >= 0)
 			{
 				store.user.setMoney(store.user.getMoney() - store.cart.checkout());
@@ -164,9 +173,33 @@ public final class StoreFront {
 		
 		default:
 			System.out.println("Invalid option, please try again.");
+			clearConsole();
 		}
 	} while(storeOpen);
 	}
 	
+	/**
+	 * prints a menu for the user to the console
+	 */
+	public void showMenu()
+	{
+		System.out.printf("%s %2$.2f", "Balance: $",user.getMoney());
+		System.out.println();
+		System.out.println("<1> Shop in the store");
+		System.out.println("<2> See items in cart/return");
+		System.out.println("<3> Checkout items in cart");
+		System.out.println("<4> Quit");
+	}
+	
+	/**
+	 * prints 10 empty lines with a for loop to clear the screen for clarity.
+	 */
+	public static void clearConsole()
+	{
+		for(int i = 0; i <= 10; i++)
+		{
+			System.out.println();
+		}
+	}
 	
 }

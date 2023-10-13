@@ -131,9 +131,12 @@ public abstract class SalableProduct implements Cloneable, Comparable<SalablePro
 		int value = this.name.compareToIgnoreCase(o.name);
 		if(value == 0)
 		{
-			return this.description.compareToIgnoreCase(o.description);
+			return (this.description.compareToIgnoreCase(o.description));
 		}
-		return 1;
+		else
+		{
+			return 1;
+		}
 	}
 
 }

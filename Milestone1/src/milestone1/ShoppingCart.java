@@ -38,16 +38,14 @@ public class ShoppingCart
 	/**
 	 * @param salable removes a SalableProduct to the cart ArrayList
 	 */
-	public void removeFromCart(SalableProduct salable)
+	public SalableProduct removeFromCart(int index)
 	{
-		if (salable.getQuantity() > 1)
-		{
-			salable.setQuantity(salable.getQuantity() - 1);
-		}
-		else
-		{
-			cart.remove(salable);
-		}
+		SalableProduct salable = cart.get(index);
+		SalableProduct salableCopy = (SalableProduct)salable.clone();
+		int quantity = salable.getQuantity();
+		salable.setQuantity(quantity-1);
+		salableCopy.setQuantity(1);	// TODO this should be a new object with a quantity of 1, not the same with an edited quantity
+		return salableCopy;
 	}
 	
 	/**

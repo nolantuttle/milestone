@@ -24,8 +24,8 @@ public class InventoryManager
 	public int initialize()
 	{
 		this.inventory = new ArrayList<SalableProduct>();
-		addStoreProduct(new Weapon("Sword", "Sharp, pokey", 9.99, 20, 10));
-		addStoreProduct(new Weapon("Big Sword", "Newer, better!", 23.99, 15, 3));
+		addStoreProduct(new Weapon("Sword", "Sharp, pokey", 9.99, 5, 10));
+		addStoreProduct(new Weapon("Big Sword", "Newer, better!", 23.99, 3, 15));
 		addStoreProduct(new Armor("Copper Chainmail", "Very shiny!", 50.00, 8, 2));
 		addStoreProduct(new Armor("Leather Pants", "Gets the job done", 27.49, 3, 4));
 		addStoreProduct(new Health("Small Heart", "Restores barely enough hearts", 15.00, 2, 4));
@@ -42,10 +42,10 @@ public class InventoryManager
 		
 		for(int i = 0; i < this.inventory.size(); i++)
 		{
-			if(this.inventory.get(i).compareTo(salable) == 0)	// 1 is true when using overidden compareTo
+			if(this.inventory.get(i).compareTo(salable) == 0)	// 0 is true when using overidden compareTo
 			{
 				this.inventory.get(i).setQuantity(this.inventory.get(i).getQuantity() + 1);
-				return;
+				break;
 			}
 		}
 		
@@ -61,18 +61,20 @@ public class InventoryManager
 	
 	/**
 	 * 
-	 * @param idx takes an index parameter to know which salable to retrieve from the inventoryManager's inventory
+	 * @param idx takes an index parameter to know which salable to retrieve from the inventory
+	 * @param quantity takes a quantity parameter from the user and retrieves that quantity of product from the inventory
 	 * @return	the salable returned is a clone of the one retrieved using the index parameter so that the changes made to it in the
 	 * shoppingCart do not affect the version in the inventoryManager
 	 */
-	public SalableProduct removeStoreProduct(int idx)
+	public SalableProduct removeStoreProduct(int index, int quantity)
 	{
-		SalableProduct salable = inventory.get(idx);
+		SalableProduct salable = inventory.get(index);
 		SalableProduct salableCopy = (SalableProduct)salable.clone();
-		int quantity = salable.getQuantity();
-		salable.setQuantity(quantity-1);
-		salableCopy.setQuantity(1);	// TODO this should be a new object with a quantity of 1, not the same with an edited quantity
-		return salableCopy;
+		int stock = salableCopy.getQuantity();
+		
+			salableCopy.setQuantity(quantity);
+			salable.setQuantity(stock - quantity);
+			return salableCopy;
 	}
 
 	/**
