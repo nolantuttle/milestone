@@ -9,7 +9,7 @@ import salables.SalableProduct;
  */
 public class ShoppingCart
 {
-	private ArrayList<SalableProduct> cart = new ArrayList<SalableProduct>();
+	private ArrayList<SalableProduct> cart;
 	
 	/**
 	 * @param salable adds a new SalableProduct to the cart ArrayList
@@ -23,6 +23,10 @@ public class ShoppingCart
 				this.cart.get(i).setQuantity(this.cart.get(i).getQuantity() + 1);
 				return;
 			}
+			else if(i == this.cart.size() - 1)	// this runs when the loop has exhausted all possible salable comparisons
+			{
+				this.cart.add(salable);
+			}
 		}
 		
 		if(this.cart.isEmpty())	// this if statement checks to see if the cart is 0 (just created)
@@ -31,20 +35,19 @@ public class ShoppingCart
 			return;
 		}
 		
-		// default case
-		this.cart.add(salable);
 	}
 	
 	/**
 	 * @param salable removes a SalableProduct to the cart ArrayList
 	 */
-	public SalableProduct removeFromCart(int index)
+	public SalableProduct removeFromCart(int index, int quantity)
 	{
 		SalableProduct salable = cart.get(index);
 		SalableProduct salableCopy = (SalableProduct)salable.clone();
-		int quantity = salable.getQuantity();
-		salable.setQuantity(quantity-1);
-		salableCopy.setQuantity(1);	// TODO this should be a new object with a quantity of 1, not the same with an edited quantity
+		int stock = salable.getQuantity();
+		
+		salableCopy.setQuantity(quantity);
+		salable.setQuantity(stock -quantity);
 		return salableCopy;
 	}
 	
@@ -67,6 +70,16 @@ public class ShoppingCart
 	 */
 	public ArrayList<SalableProduct> getCart() {
 		return cart;
+	}
+
+	/**
+	 * initializes all carts needed for the store to operate
+	 */
+	public int initialize()
+	{
+		this.cart = new ArrayList<SalableProduct>();
+		return 0;
+		
 	}
 
 }

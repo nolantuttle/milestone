@@ -47,6 +47,10 @@ public class InventoryManager
 				this.inventory.get(i).setQuantity(this.inventory.get(i).getQuantity() + 1);
 				break;
 			}
+			else if(i == (this.inventory.size() - 1))	// this runs when the loop has exhausted all possible salable comparisons
+			{
+				this.inventory.add(salable);
+			}
 		}
 		
 		if(this.inventory.isEmpty())	// this if statement checks to see if the inventory is 0 (just created)
@@ -55,15 +59,13 @@ public class InventoryManager
 			return;
 		}
 		
-		// default case
-		this.inventory.add(salable);
 	}
 	
 	/**
 	 * 
-	 * @param idx takes an index parameter to know which salable to retrieve from the inventory
+	 * @param index takes an index parameter to know which salable to retrieve from the inventory
 	 * @param quantity takes a quantity parameter from the user and retrieves that quantity of product from the inventory
-	 * @return	the salable returned is a clone of the one retrieved using the index parameter so that the changes made to it in the
+	 * @return the salable returned is a clone of the one retrieved using the index parameter so that the changes made to it in the
 	 * shoppingCart do not affect the version in the inventoryManager
 	 */
 	public SalableProduct removeStoreProduct(int index, int quantity)
@@ -72,9 +74,9 @@ public class InventoryManager
 		SalableProduct salableCopy = (SalableProduct)salable.clone();
 		int stock = salableCopy.getQuantity();
 		
-			salableCopy.setQuantity(quantity);
-			salable.setQuantity(stock - quantity);
-			return salableCopy;
+		salableCopy.setQuantity(quantity);
+		salable.setQuantity(stock - quantity);
+		return salableCopy;
 	}
 
 	/**

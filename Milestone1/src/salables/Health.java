@@ -22,16 +22,16 @@ public class Health extends SalableProduct {
 	/**
 	 * abstracted method from SalableProduct to display all member variables in a menu
 	 */
-	public void showSalable(SalableProduct salable) {
+	public void showSalable() {
 		System.out.println("---------------------");
-		System.out.println("ITEM ID: #" + (salable.getIdentifier()));
+		System.out.println("ITEM ID: #" + (getIdentifier()));
 		System.out.println("---------------------");
 		
-		System.out.println("Item Name: " + salable.getName());
-		System.out.println("Description: " + salable.getDescription());
+		System.out.println("Item Name: " + getName());
+		System.out.println("Description: " + getDescription());
 		System.out.println("Health: +" + getHp());
-		System.out.println("Quantity: " + salable.getQuantity());
-		System.out.println("Price: $" + salable.getPrice());
+		System.out.println("Quantity: " + getQuantity());
+		System.out.println("Price: $" + getPrice());
 		
 	}
 

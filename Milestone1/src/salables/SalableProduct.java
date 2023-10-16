@@ -62,10 +62,9 @@ public abstract class SalableProduct implements Cloneable, Comparable<SalablePro
 	}
 	
 	/**
-	 * @param salable used by class that inherits the method to display that SalableProduct along
-	 * with its unique member variables
+	 * displays a salableProducts attributes, which are different for the sub-classes which is why this is abstract
 	 */
-	public abstract void showSalable(SalableProduct salable);
+	public abstract void showSalable();
 	
 	/**
 	 * @return returns the member variable name
