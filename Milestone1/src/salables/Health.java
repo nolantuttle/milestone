@@ -11,6 +11,7 @@ public class Health extends SalableProduct {
 	 * @param name is used to call the non-default SalableProduct constructor
 	 * @param description is used to call the non-default SalableProduct constructor
 	 * @param price is used to call the non-default SalableProduct constructor
+	 * @param quantity is used to call the non-default SalableProduct constructor
 	 * @param hp is used to set the member variable hp
 	 */
 	public Health(String name, String description, double price, int quantity, int hp)

@@ -38,7 +38,11 @@ public class ShoppingCart
 	}
 	
 	/**
-	 * @param salable removes a SalableProduct to the cart ArrayList
+	 * 
+	 * @param index specifies which salableProduct should be cloned from the cart
+	 * @param quantity specifies how many of that salableProduct should be used for the clone's quantity
+	 * also takes the quantity specified and because it is removed from the cart, it removes that quantity from the copy being cloned
+	 * @return returns a clone of the salableProduct that is being removed
 	 */
 	public SalableProduct removeFromCart(int index, int quantity)
 	{
@@ -52,8 +56,8 @@ public class ShoppingCart
 	}
 	
 	/**
-	 * @return this method iterates through all items in the cart, multiplies their price by the quantity and
-	 * returns a total price as a double.
+	 * this method iterates through all items in the cart, multiplies their price by the quantity
+	 * @return returns a total price as a double. 
 	 */
 	public double checkout()
 	{
@@ -74,6 +78,7 @@ public class ShoppingCart
 
 	/**
 	 * initializes all carts needed for the store to operate
+	 * @return returns an integer for later error implementation
 	 */
 	public int initialize()
 	{

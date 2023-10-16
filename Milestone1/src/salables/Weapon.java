@@ -11,6 +11,7 @@ public class Weapon extends SalableProduct {
 	 * @param name is used to call the non-default SalableProduct constructor
 	 * @param description is used to call the non-default SalableProduct constructor
 	 * @param price is used to call the non-default SalableProduct constructor
+	 * @param quantity is used to call the non-default SalableProduct constructor
 	 * @param damage is used to set the member variable of Weapon
 	 */
 	

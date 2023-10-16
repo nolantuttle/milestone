@@ -23,6 +23,7 @@ public abstract class SalableProduct implements Cloneable, Comparable<SalablePro
 	 * @param name	defines name member variable
 	 * @param description defines description member variable
 	 * @param price defines price member variable
+	 * @param quantity defines quantity member variable
 	 */
 	public SalableProduct(String name, String description, double price, int quantity)
 	{
