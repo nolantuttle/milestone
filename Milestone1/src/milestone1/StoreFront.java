@@ -144,6 +144,8 @@ public final class StoreFront {
 		*  variable of the user. when an input is given, a method for deleting the item from the cart is run as well as a
 		*  method for adding +1 to the quantity of that identical item in the store which is matched by name
 		*/
+		//FIXME Add a seperate displayCart functionality unrelated to the return product function
+		//FIXME Add a clear cart functionality within the return function that gives the inventory back all the items in cart
 		case 2:
 			clearConsole();
 			for(int i = 0; i < store.cart.getCart().size(); i++)

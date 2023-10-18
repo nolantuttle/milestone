@@ -124,6 +124,7 @@ public abstract class SalableProduct implements Cloneable, Comparable<SalablePro
 	}
 	
 	/**
+	 * compares two SalableProducts by their name and description
 	 */
 	@Override
 	public int compareTo(SalableProduct o)
