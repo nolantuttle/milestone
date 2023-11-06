@@ -1,6 +1,15 @@
 package milestone1;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 
 import salables.Armor;
 import salables.Health;
@@ -8,9 +17,7 @@ import salables.SalableProduct;
 import salables.Weapon;
 
 /**
- * 
- * @author try to create correct logic for quantity math when messing with salables
- *
+ * The InventoryManager class manages the stores inventory using addition and removal method for SalableProduct manipulation
  */
 public class InventoryManager
 {
@@ -18,19 +25,34 @@ public class InventoryManager
 	private ArrayList<SalableProduct> inventory;
 	
 	/**
-	 * initialize method populates InventoryManager with hard-coded products
-	 * @return is for later error code implementation
+	 * this method populates the inventory using the FileService class which reads out.json
+	 * out.json contains SalableProducts for the store to sell
+	 * @param fileName accepts the name of the file to read JSON formated SalableProducts from
+	 * @return for error code implementation (0 if no problems)
 	 */
-	public int initialize()
+	public int initialize(String fileName)
 	{
-		this.inventory = new ArrayList<SalableProduct>();
-		addStoreProduct(new Weapon("Sword", "Sharp, pokey", 9.99, 5, 10));
-		addStoreProduct(new Weapon("Big Sword", "Newer, better!", 23.99, 3, 15));
-		addStoreProduct(new Armor("Copper Chainmail", "Very shiny!", 50.00, 8, 2));
-		addStoreProduct(new Armor("Leather Pants", "Gets the job done", 27.49, 3, 4));
-		addStoreProduct(new Health("Small Heart", "Restores barely enough hearts", 15.00, 2, 4));
-		addStoreProduct(new Health("Big Heart", "Pretty great!", 76.99, 13, 1));
+		
+		List<SalableProduct> list = FileService.readFromFile("out.json");
+		this.inventory = new ArrayList<SalableProduct>(list);
+		
 		return 0;
+		
+		// this writes all the existing products to out.json
+		/*
+		 * this.inventory = new ArrayList<SalableProduct>(); addStoreProduct(new
+		 * Weapon("Sword", "Sharp, pokey", 9.99, 5, 10)); addStoreProduct(new
+		 * Weapon("Big Sword", "Newer, better!", 23.99, 3, 15)); addStoreProduct(new
+		 * Armor("Copper Chainmail", "Very shiny!", 50.00, 8, 2)); addStoreProduct(new
+		 * Armor("Leather Pants", "Gets the job done", 27.49, 3,4)); addStoreProduct(new
+		 * Health("Small Heart","Restores barely enough hearts", 15.00, 2, 4));
+		 * addStoreProduct(new Health("Big Heart", "Pretty great!", 76.99, 13, 1));
+		 * 
+		 * SalableProduct jsonInventory[] = inventory.toArray(SalableProduct[]::new);
+		 * 
+		 * for(int i = 0; i < inventory.size(); i++) {
+		 * FileService.saveToFile("out.json", jsonInventory[i], true); }
+		 */
 	}
 	
 	/**

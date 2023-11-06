@@ -22,7 +22,8 @@ public final class StoreFront {
 	public int initialize()
 	{
 		this.inventoryManager = new InventoryManager();
-		inventoryManager.initialize();
+		inventoryManager.initialize("out.json");
+		
 		this.cart = new ShoppingCart();
 		this.purchaseCart = new ShoppingCart();
 		cart.initialize();
@@ -115,7 +116,7 @@ public final class StoreFront {
 				System.out.println();
 			}
 			// when the inventory item is not available in the quantity specified by the user, this else if runs
-			else if(store.getInventoryManager().getInventory().get(userInput-1).getQuantity() < userQuantityInput)	
+			else if(store.getInventoryManager().getInventory().get(userInput-1).getQuantity() < userQuantityInput || userQuantityInput < 0)	
 			{
 				if(store.getInventoryManager().getInventory().get(userInput-1).getQuantity() == 0)
 				{
