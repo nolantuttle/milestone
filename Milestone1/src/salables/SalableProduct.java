@@ -1,11 +1,24 @@
 package salables;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
 /**
  * 
  * the SalableProduct class is a parent class contained within the shopping cart class and represents
  * products for the user to purchase through the InventoryManager class
  *
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonTypeInfo(use = JsonTypeInfo.Id.CLASS)
+@JsonSubTypes({
+    @JsonSubTypes.Type(value = Weapon.class, name = "Weapon"),
+
+    @JsonSubTypes.Type(value = Armor.class, name = "Armor"),
+    
+    @JsonSubTypes.Type(value = Health.class, name = "Health")}
+)	
 public abstract class SalableProduct implements Cloneable, Comparable<SalableProduct>
 {
 	

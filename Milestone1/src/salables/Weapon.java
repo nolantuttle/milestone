@@ -8,13 +8,21 @@ public class Weapon extends SalableProduct {
 	private int damage;
 	
 	/**
+	 * default constructor, empty strings and 0 for values
+	 */
+	public Weapon()
+	{
+		super("", "", 0, 0);
+		damage = 0;
+	}
+	
+	/**
 	 * @param name is used to call the non-default SalableProduct constructor
 	 * @param description is used to call the non-default SalableProduct constructor
 	 * @param price is used to call the non-default SalableProduct constructor
 	 * @param quantity is used to call the non-default SalableProduct constructor
 	 * @param damage is used to set the member variable of Weapon
 	 */
-	
 	public Weapon(String name, String description, double price, int quantity, int damage)
 	{
 		super(name, description, price, quantity);

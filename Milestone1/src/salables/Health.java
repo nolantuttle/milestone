@@ -8,6 +8,15 @@ public class Health extends SalableProduct {
 	private int hp;
 
 	/**
+	 * default constructor, empty strings and 0 for values
+	 */
+	public Health()
+	{
+		super("", "", 0, 0);
+		hp = 0;
+	}
+	
+	/**
 	 * @param name is used to call the non-default SalableProduct constructor
 	 * @param description is used to call the non-default SalableProduct constructor
 	 * @param price is used to call the non-default SalableProduct constructor
