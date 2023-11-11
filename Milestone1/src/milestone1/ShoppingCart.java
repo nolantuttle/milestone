@@ -59,7 +59,7 @@ public class ShoppingCart
 	 * this method iterates through all items in the cart, multiplies their price by the quantity
 	 * @return returns a total price as a double. 
 	 */
-	public double checkout()
+	public double getCartTotal()
 	{
 		double total = 0;
 		for(int i = 0; i < cart.size(); i++)

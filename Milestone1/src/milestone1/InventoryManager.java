@@ -30,11 +30,16 @@ public class InventoryManager
 	 * @param fileName accepts the name of the file to read JSON formated SalableProducts from
 	 * @return for error code implementation (0 if no problems)
 	 */
-	public int initialize(String fileName)
-	{
-		
-		List<SalableProduct> list = FileService.readFromFile("out.json");
-		this.inventory = new ArrayList<SalableProduct>(list);
+	public int initialize(String fileName) throws JSONException
+	{		
+		try
+		{
+			List<SalableProduct> list = StoreService.readFromFile("out.json");
+			this.inventory = new ArrayList<SalableProduct>(list);
+		} catch (JSONException e)
+		{
+			throw new JSONException(e, "");
+		}
 		
 		return 0;
 		
@@ -49,9 +54,7 @@ public class InventoryManager
 		 * addStoreProduct(new Health("Big Heart", "Pretty great!", 76.99, 13, 1));
 		 * 
 		 * SalableProduct jsonInventory[] = inventory.toArray(SalableProduct[]::new);
-		 * 
-		 * for(int i = 0; i < inventory.size(); i++) {
-		 * FileService.saveToFile("out.json", jsonInventory[i], true); }
+		 * StoreService.saveToFile("out.json", jsonInventory, true); 
 		 */
 	}
 	

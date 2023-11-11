@@ -22,7 +22,15 @@ public final class StoreFront {
 	public int initialize()
 	{
 		this.inventoryManager = new InventoryManager();
-		inventoryManager.initialize("out.json");
+		try
+		{
+			inventoryManager.initialize("out.json");
+		} 
+		catch (JSONException e)
+		{
+			System.out.println("Something went wrong trying to read the store's file.");
+			
+		}
 		
 		this.cart = new ShoppingCart();
 		this.purchaseCart = new ShoppingCart();
@@ -192,13 +200,14 @@ public final class StoreFront {
 			
 		case 3:	// when the user inputs 3 after showMenu() is called, purchases items in cart
 			clearConsole();
-			if((store.user.getMoney() - store.cart.checkout()) >= 0)
+			if((store.user.getMoney() - store.cart.getCartTotal()) >= 0)
 			{
-				store.user.setMoney(store.user.getMoney() - store.cart.checkout());
-				for(int index = 0; index < store.cart.getCart().size(); index++)
+				store.user.setMoney(store.user.getMoney() - store.cart.getCartTotal());
+				for(int index = 0; index < store.cart.getCart().size(); index++)	// goes through the cart and adds purchases to the purchase history
 				{
 					store.purchaseCart.addToCart(store.cart.getCart().get(index));
 				}
+				store.cart.getCart().clear(); // empties the user's cart
 				break;
 			}
 			else // if the user class has less money than 0 when total is subtracted from their balance

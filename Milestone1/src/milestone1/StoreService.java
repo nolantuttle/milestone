@@ -19,7 +19,7 @@ import salables.Weapon;
 /**
  * This class reads and writes using the Jackson library to interpret JSON
  */
-public class FileService
+public class StoreService
 {
 	/**
 	 * This method writes the properties of a SalableProduct to a JSON output file
@@ -27,7 +27,7 @@ public class FileService
 	 * @param salableProduct takes a SalableProduct to write its attributes to the file
 	 * @param append if true, the properties are written to the end of the file as opposed to the start
 	 */
-	protected static void saveToFile(String fileName, SalableProduct salableProduct, boolean append)
+	protected static void saveToFile(String fileName, SalableProduct[] salableProduct, boolean append) throws JSONException
 	{
 		PrintWriter pw = null;
 		
@@ -39,13 +39,16 @@ public class FileService
 			
 			ObjectMapper objectMapper = new ObjectMapper();
 			String json = objectMapper.writeValueAsString(salableProduct);
+			
 			pw.println(json);
+			
 			
 		} 
 		catch (IOException e)
 		{
-			System.out.println("Something went wrong trying to write to the file " + fileName);
 			e.printStackTrace();
+			throw new JSONException(e, "An error occured trying to write to the file");
+			
 		}
 		finally
 		{
@@ -58,7 +61,7 @@ public class FileService
 	 * @param fileName acccepts the name of the JSON file being read
 	 * @return returns a list of SalableProducts for the inventory to use
 	 */
-	protected static List<SalableProduct> readFromFile(String fileName)
+	protected static List<SalableProduct> readFromFile(String fileName) throws JSONException
 	{
 		List<SalableProduct> inventory = null;
 		
@@ -72,8 +75,9 @@ public class FileService
 		}
 		catch(IOException e)
 		{
-			System.out.println("Something went wrong trying to read the file " + fileName);
 			e.printStackTrace();
+			throw new JSONException(e, "An error occured reading the file");
+			
 		}
 		
 		// returns the list of SalableProducts
