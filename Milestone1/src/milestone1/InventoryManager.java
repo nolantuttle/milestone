@@ -28,13 +28,14 @@ public class InventoryManager
 	 * this method populates the inventory using the FileService class which reads out.json
 	 * out.json contains SalableProducts for the store to sell
 	 * @param fileName accepts the name of the file to read JSON formated SalableProducts from
+	 * @throws JSONException a custome exception to maintain encapsulation (temporary name)
 	 * @return for error code implementation (0 if no problems)
 	 */
 	public int initialize(String fileName) throws JSONException
 	{		
 		try
 		{
-			List<SalableProduct> list = StoreService.readFromFile("out.json");
+			List<SalableProduct> list = StoreService.readFromFile(fileName);
 			this.inventory = new ArrayList<SalableProduct>(list);
 		} catch (JSONException e)
 		{

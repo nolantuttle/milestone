@@ -1,9 +1,14 @@
 package milestone1;
 
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.Scanner;
 
 import salables.Armor;
 import salables.Health;
+import salables.SalableProduct;
 import salables.Weapon;
 
 /**
@@ -17,19 +22,20 @@ public final class StoreFront {
 	private User user;
 	
 	/**
+	 * @param fileName accepts a JSON file name to read from to populate InventoryManager
 	 * @return returns an integer for later error return implementation
 	 */
-	public int initialize()
+	public int initialize(String fileName)
 	{
 		this.inventoryManager = new InventoryManager();
 		try
 		{
-			inventoryManager.initialize("out.json");
+			inventoryManager.initialize(fileName);
 		} 
-		catch (JSONException e)
+		catch (JSONException e)	// a catch for the custom exception
 		{
-			System.out.println("Something went wrong trying to read the store's file.");
-			
+		System.out.println("An error has occured trying to read the store's inventory.");
+		System.exit(0);	// kills the program
 		}
 		
 		this.cart = new ShoppingCart();
@@ -80,7 +86,7 @@ public final class StoreFront {
 		
 	Boolean storeOpen = true;	// while this is true, the menu will display and store will run
 	StoreFront store = new StoreFront();	
-	store.initialize();	// defines all member variables and populates cart with some salables
+	store.initialize("out.json");	// defines all member variables and populates cart with some salables from out.json
 	
 	System.out.println("-----------------------------");
 	System.out.println("Welcome to Nolan's Store Front!");	// Welcome message
@@ -100,6 +106,7 @@ public final class StoreFront {
 		 *  and matched with an index in the inventorymanager's inventory to add to cart
 		 */
 		case 1: // when the user inputs 1 after showMenu() is called,
+			Collections.sort(store.getInventoryManager().getInventory()); // Sorts the store's inventory in ascending order based on name, then price
 			clearConsole();
 			for(int i = 0; i < store.getInventoryManager().getInventory().size(); i++)	// gets and displays whole inventory
 			{
@@ -137,6 +144,10 @@ public final class StoreFront {
 				break;
 	
 			}
+			else if(userQuantityInput == 0)
+			{
+				break;
+			}
 			// this only runs if no errors occur 
 			// meaning the user got an available product and it is not out of stock and the quantity wanted is available
 			else
@@ -153,9 +164,8 @@ public final class StoreFront {
 		*  variable of the user. when an input is given, a method for deleting the item from the cart is run as well as a
 		*  method for adding +1 to the quantity of that identical item in the store which is matched by name
 		*/
-		//FIXME Add a seperate displayCart functionality unrelated to the return product function
-		//FIXME Add a clear cart functionality within the return function that gives the inventory back all the items in cart
 		case 2:
+			Collections.sort(store.cart.getCart(), Collections.reverseOrder()); // Sorts the cart's inventory in descending order based on name, then price
 			clearConsole();
 			for(int i = 0; i < store.cart.getCart().size(); i++)
 			{

@@ -34,7 +34,6 @@ public class ShoppingCart
 			this.cart.add(salable);	// this adds the parameter into the empty cart so this method has something to use compareTo on
 			return;
 		}
-		
 	}
 	
 	/**

@@ -3,6 +3,7 @@ package salables;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import java.lang.Integer;
 
 /**
  * 
@@ -137,7 +138,8 @@ public abstract class SalableProduct implements Cloneable, Comparable<SalablePro
 	}
 	
 	/**
-	 * compares two SalableProducts by their name and description
+	 * compares two SalableProducts by their name and then price
+	 * used to sort the products
 	 */
 	@Override
 	public int compareTo(SalableProduct o)
@@ -145,12 +147,9 @@ public abstract class SalableProduct implements Cloneable, Comparable<SalablePro
 		int value = this.name.compareToIgnoreCase(o.name);
 		if(value == 0)
 		{
-			return (this.description.compareToIgnoreCase(o.description));
+			return Integer.compare((int)this.price, (int)o.price);
 		}
-		else
-		{
-			return 1;
-		}
+		return value;
 	}
 
 }

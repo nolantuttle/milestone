@@ -46,8 +46,7 @@ public class StoreService
 		} 
 		catch (IOException e)
 		{
-			e.printStackTrace();
-			throw new JSONException(e, "An error occured trying to write to the file");
+			throw new JSONException(e, "");
 			
 		}
 		finally
@@ -75,8 +74,7 @@ public class StoreService
 		}
 		catch(IOException e)
 		{
-			e.printStackTrace();
-			throw new JSONException(e, "An error occured reading the file");
+			throw new JSONException(e, "");
 			
 		}
 		
