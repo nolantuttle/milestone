@@ -1,14 +1,17 @@
 package milestone1;
 
 import java.util.ArrayList;
+
 import java.util.Arrays;
 import java.util.List;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.PrintWriter;
 
 import salables.Armor;
@@ -30,6 +33,7 @@ public class InventoryManager
 	 * @param fileName accepts the name of the file to read JSON formated SalableProducts from
 	 * @throws JSONException a custome exception to maintain encapsulation (temporary name)
 	 * @return for error code implementation (0 if no problems)
+	 * @throws IOException 
 	 */
 	public int initialize(String fileName) throws JSONException
 	{		
@@ -37,10 +41,14 @@ public class InventoryManager
 		{
 			List<SalableProduct> list = StoreService.readFromFile(fileName);
 			this.inventory = new ArrayList<SalableProduct>(list);
-		} catch (JSONException e)
+			ServerThread thread = new ServerThread();
+			thread.run();
+		} 
+		catch (JSONException e)
 		{
 			throw new JSONException(e, "");
 		}
+		
 		
 		return 0;
 		
@@ -88,29 +96,37 @@ public class InventoryManager
 	}
 	
 	/**
-	 * 
 	 * @param index takes an index parameter to know which salable to retrieve from the inventory
 	 * @param quantity takes a quantity parameter from the user and retrieves that quantity of product from the inventory
 	 * @return the salable returned is a clone of the one retrieved using the index parameter so that the changes made to it in the
 	 * shoppingCart do not affect the version in the inventoryManager
 	 */
-	public SalableProduct removeStoreProduct(int index, int quantity)
+	public SalableProduct removeStoreProduct(int index, int quantity) throws IndexOutOfBoundsException
 	{
 		SalableProduct salable = inventory.get(index);
 		SalableProduct salableCopy = (SalableProduct)salable.clone();
-		int stock = salableCopy.getQuantity();
 		
 		salableCopy.setQuantity(quantity);
-		salable.setQuantity(stock - quantity);
+		salable.setQuantity(salableCopy.getQuantity() - quantity);
 		return salableCopy;
+		
 	}
 
 	/**
-	 * 
 	 * @return returns inventory member variable
+	 * @throws JSONException 
 	 */
-	public ArrayList<SalableProduct> getInventory() 
+	public ArrayList<SalableProduct> getInventory()
 	{
+		try
+		{
+			List<SalableProduct> list = StoreService.readFromFile("out.json");
+		} 
+		catch (JSONException e)
+		{
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		return inventory;	
 	}
 

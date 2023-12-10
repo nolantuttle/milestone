@@ -1,5 +1,6 @@
 package milestone1;
 
+import java.io.IOException;
 import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Collections;
@@ -81,6 +82,7 @@ public final class StoreFront {
 	
 	/**
 	 * @param args main method
+	 * @throws IOException 
 	 */
 	public static void main(String[] args) {
 		
@@ -94,12 +96,12 @@ public final class StoreFront {
 	
 	do
 	{
-		
+		Collections.sort(store.getInventoryManager().getInventory()); // Initial inventory sory based on name, then price in ascending order
 		store.showMenu();	// option menu
 		Scanner scn = new Scanner(System.in);	// scn is the Scanner object for user input
-		int userInput = scn.nextInt();	// this variable keeps track of the user's product selection
+		int userIndexInput = scn.nextInt();	// this variable keeps track of the user's product selection
 		int userQuantityInput;	// this variable keeps track of the quantity the user wants to return/receive
-		switch(userInput)
+		switch(userIndexInput)
 		{
 		/**
 		 *  for the first case, the store inventory is looped through showing all items. an input is accepted
@@ -108,55 +110,42 @@ public final class StoreFront {
 		case 1: // when the user inputs 1 after showMenu() is called,
 			Collections.sort(store.getInventoryManager().getInventory()); // Sorts the store's inventory in ascending order based on name, then price
 			clearConsole();
+			
 			for(int i = 0; i < store.getInventoryManager().getInventory().size(); i++)	// gets and displays whole inventory
 			{
-			store.getInventoryManager().getInventory().get(i).showSalable();
-			System.out.println("-----------------------------");
+				store.getInventoryManager().getInventory().get(i).showSalable();
+				System.out.println("-----------------------------");
 			}
 			
 			System.out.println("Type the ID of the item you wish to buy. (0 to exit)");
-			userInput = scn.nextInt();	// gets numerical input from the user
+			userIndexInput = scn.nextInt();	// gets numerical input from the user
+			int userIndex = userIndexInput - 1; // this index corrects for the actual element the user wants to retrieve since the ArrayList elements start at 0
 			
-			if(userInput == 0)
-			{
-				break;	// case for if user wants to exit this menu
-			}
+			if(userIndexInput == 0) // case for if user wants to exit this menu
+				break;
 			
 			System.out.println("Type the quantity of product you wish to buy. ");
 			userQuantityInput = scn.nextInt();
-			// this runs when the userInput given does not match an available index in the inventory
-			if(userInput <= 0 || userInput > store.getInventoryManager().getInventory().size())
+			
+			// checks if quantity given is within the valid range of possible quantities
+			if(userQuantityInput > 0 && userQuantityInput <= store.getInventoryManager().getInventory().get(userIndex).getQuantity())
 			{
-				System.out.println("The ID you entered is invalid.");
-				System.out.println();
-			}
-			// when the inventory item is not available in the quantity specified by the user, this else if runs
-			else if(store.getInventoryManager().getInventory().get(userInput-1).getQuantity() < userQuantityInput || userQuantityInput < 0)	
-			{
-				if(store.getInventoryManager().getInventory().get(userInput-1).getQuantity() == 0)
+				try 
 				{
-					System.out.println("Out of stock");
+					store.cart.addToCart(store.getInventoryManager().removeStoreProduct(userIndex, userQuantityInput));
 				}
-				else
+				catch(IndexOutOfBoundsException e)
 				{
-					System.out.println("Not enough product available.");
+					System.out.println("The ID you entered is invalid.");
 				}
-				break;
-	
 			}
-			else if(userQuantityInput == 0)
-			{
-				break;
-			}
-			// this only runs if no errors occur 
-			// meaning the user got an available product and it is not out of stock and the quantity wanted is available
+			// this runs if quantity is not within valid range
 			else
 			{
-				store.cart.addToCart(store.getInventoryManager().removeStoreProduct((userInput - 1), userQuantityInput));	
-				// removes the product from the inventoryManager at the correct index (userInput - 1)
-				// also adds the correct quantity of the item to user's cart (userQuantityInput)
-				break;
+				System.out.println("The quantity you entered is invalid.");
 			}
+			
+			System.out.println();
 			break;
 			
 		/**
@@ -173,36 +162,30 @@ public final class StoreFront {
 			}
 			System.out.println("-----------------------------");
 			System.out.println("Type the ID of the item you wish to return. (0 to exit)");
-			userInput = scn.nextInt(); 
-			if(userInput == 0)
-			{
+			userIndexInput = scn.nextInt(); 
+			if(userIndexInput == 0)	// case where user wants to exit the menu
 				break;
-			}
+			userIndex = userIndexInput - 1; // this index corrects for the actual element the user wants to retrieve since the ArrayList elements start at 0
 			
 			System.out.println("-----------------------------");
 			System.out.println("Type the amount of the item you wish to return.");
 			userQuantityInput = scn.nextInt();
 			
-			for(int index = 0; index < store.cart.getCart().size(); index++)	// loops through the user's cart
+			// checks if quantity given is within the valid range of possible quantities
+			if(userQuantityInput > 0 && userQuantityInput <= store.cart.getCart().get(userIndex).getQuantity())
 			{
-				if(store.cart.getCart().get(index).getIdentifier() == userInput)	// first matches up the identifier the user gave
+				try 
 				{
-					// makes sure quantity is a good input
-					if(userQuantityInput > store.cart.getCart().get(index).getQuantity() || userQuantityInput < 1)
-					{
-						System.out.println("Not enough product available.");
-						break;
-					}
-					// if quantity is good and identifier matches, then the item is removed from cart and given back to inventory manager
-					store.inventoryManager.addStoreProduct(store.cart.removeFromCart(index, userQuantityInput));
-					break;
+					store.inventoryManager.addStoreProduct(store.cart.removeFromCart(userIndex, userQuantityInput));
 				}
-				// this only runs if the loop found no matching IDS
-				else if (index == store.cart.getCart().size() - 1)
+				catch(IndexOutOfBoundsException e)
 				{
 					System.out.println("The ID you entered is invalid.");
-					System.out.println();
 				}
+			}
+			else
+			{
+				System.out.println("The Quantity you entered is invalid.");
 			}
 			
 			clearConsole();
@@ -237,9 +220,9 @@ public final class StoreFront {
 			System.out.println("-----------------------------");
 			System.out.println("Type the ID of the item you wish to cancel the purchase for. (0 to exit)");
 			System.out.println("-----------------------------");
-			userInput = scn.nextInt();
+			userIndexInput = scn.nextInt();
 			
-			if(userInput == 0)
+			if(userIndexInput == 0)
 			{
 				break;
 			}
@@ -251,7 +234,7 @@ public final class StoreFront {
 			
 			for(int index = 0; index < store.purchaseCart.getCart().size(); index++)
 			{
-				if(userInput == store.purchaseCart.getCart().get(index).getIdentifier())	// matches up identifier
+				if(userIndexInput == store.purchaseCart.getCart().get(index).getIdentifier())	// matches up identifier
 				{
 					// makes sure quantity is a good input
 					if(userQuantityInput > store.purchaseCart.getCart().get(index).getQuantity() || userQuantityInput < 1)

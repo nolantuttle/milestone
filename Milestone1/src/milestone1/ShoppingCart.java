@@ -47,10 +47,9 @@ public class ShoppingCart
 	{
 		SalableProduct salable = cart.get(index);
 		SalableProduct salableCopy = (SalableProduct)salable.clone();
-		int stock = salable.getQuantity();
 		
 		salableCopy.setQuantity(quantity);
-		salable.setQuantity(stock -quantity);
+		salable.setQuantity(salableCopy.getQuantity() -quantity);
 		return salableCopy;
 	}
 	
