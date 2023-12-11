@@ -27,6 +27,7 @@ public class StoreService
 	 * @param fileName takes the name of a JSON file to write to
 	 * @param salableProduct takes an array of type SalableProduct to write its attributes to the file
 	 * @param append if true, the properties are written to the end of the file as opposed to the start
+	 * @throws JSONException this custom exception is thrown up to StoreFront/Admin for exception handling
 	 */
 	public static void saveToFile(String fileName, SalableProduct[] salableProduct, boolean append) throws JSONException
 	{
@@ -60,6 +61,7 @@ public class StoreService
 	 * @param fileName takes the name of a JSON file to write to
 	 * @param salableProduct takes a SalableProduct to write its attributes to the file
 	 * @param append if true, the properties are written to the end of the file as opposed to the start
+	 * @throws JSONException this custom exception is thrown up to StoreFront/Admin for exception handling
 	 */
 	public static void saveToFile(String fileName, SalableProduct salableProduct, boolean append) throws JSONException
 	{
@@ -91,6 +93,7 @@ public class StoreService
 	/**
 	 * This method reads the properties of a SalableProduct from a JSON output file
 	 * @param fileName acccepts the name of the JSON file being read
+	 * @throws JSONException this custom exception is thrown up to StoreFront/Admin for exception handling
 	 * @return returns a list of SalableProducts for the inventory to use
 	 */
 	public static List<SalableProduct> readFromFile(String fileName) throws JSONException
@@ -114,44 +117,54 @@ public class StoreService
 		return inventory;
 	}
 	
+	/**
+	 * this method takes a file name and attempts to read SalableProducts from it and return a String format back to the caller
+	 * @param fileName takes the name of a file to interpret JSON from
+	 * @return gives the raw JSON in String format
+	 */
 	public static String readArrayToString(String fileName)
 	{
 		String json = "";
 		try
 		{
 			ObjectMapper objectMapper = new ObjectMapper();
-			
+			// ObjectMapper is used to read a class of type array of SalableProducts
 			json = objectMapper.writeValueAsString(objectMapper.readValue(new File(fileName), SalableProduct[].class));
-		} catch (JsonProcessingException e)
+		} 
+		catch (JsonProcessingException e)
 		{
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (IOException e)
+			System.out.println("Something went wrong translating messages from the server.");	// error message
+		} 
+		catch (IOException e)
 		{
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.out.println("Something went wrong reading messages from the server.");	// error message
 		}
-		
+	
 		return json;
 		
 	}
 	
+	/**
+	 * this method takes a file name and attempts to read a SalableProduct from it and return a String back to the caller
+	 * @param fileName takes the name of a file to interpret JSON from
+	 * @return gives the raw JSON in String format
+	 */
 	public static String readToString(String fileName)
 	{
-		String json = "";
+		String json = "";	// holds the String for the JSON
 		try
 		{
 			ObjectMapper objectMapper = new ObjectMapper();
-			
-			json = objectMapper.writeValueAsString(objectMapper.readValue(new File(fileName), SalableProduct.class));
-		} catch (JsonProcessingException e)
+			// ObjectMapper is used to read a class of type SalableProduct
+			json = objectMapper.writeValueAsString(objectMapper.readValue(new File(fileName), SalableProduct.class));	
+		} 
+		catch (JsonProcessingException e)
 		{
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (IOException e)
+			System.out.println("Something went wrong translating messages from the server.");	// error message
+		} 
+		catch (IOException e)
 		{
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.out.println("Something went wrong reading messages from the server.");	// error message
 		}
 		
 		return json;

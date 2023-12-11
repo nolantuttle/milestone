@@ -82,20 +82,21 @@ public final class StoreFront {
 	
 	/**
 	 * @param args main method
-	 * @throws IOException 
 	 */
 	public static void main(String[] args) {
 		
 	Boolean storeOpen = true;	// while this is true, the menu will display and store will run
 	StoreFront store = new StoreFront();	
-	store.initialize("out.json");	// defines all member variables and populates cart with some salables from out.json
 	
 	System.out.println("-----------------------------");
 	System.out.println("Welcome to Nolan's Store Front!");	// Welcome message
 	System.out.println("-----------------------------");
 	
+	store.initialize("out.json");	// defines all member variables and populates cart with some salables from out.json
+	
 	do
 	{
+		
 		Collections.sort(store.getInventoryManager().getInventory()); // Initial inventory sory based on name, then price in ascending order
 		store.showMenu();	// option menu
 		Scanner scn = new Scanner(System.in);	// scn is the Scanner object for user input
@@ -137,6 +138,7 @@ public final class StoreFront {
 				catch(IndexOutOfBoundsException e)
 				{
 					System.out.println("The ID you entered is invalid.");
+					break;
 				}
 			}
 			// this runs if quantity is not within valid range

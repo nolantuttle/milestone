@@ -19,6 +19,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import salables.SalableProduct;
 
 
+/**
+ * This class accepts a client connection over the network and acccepts String commands
+ * The InventoryManager can be modified using a separate Admin application through this Server
+ */
 public class Server
 {
 	
@@ -27,15 +31,19 @@ public class Server
 	private PrintWriter out;
 	private BufferedReader in;
 
-	public void start(int port) throws IOException, JSONException
+	/**
+	 * This method starts the server on the given port so that the client (Admin) can connect
+	 * @param port uses the given port to start a ServerSocket
+	 */
+	public void start(int port)
 	{
 		try
 		{
-			System.out.println("Waiting for a Client connection...");
+			System.out.println("Accepting Client connections...");
 			serverSocket = new ServerSocket(port);
 			clientSocket = serverSocket.accept();
 			
-			System.out.println("Received a Client connection on port " + clientSocket.getLocalPort());
+			System.out.println("Received a Client connection!");
 			out = new PrintWriter(clientSocket.getOutputStream(), true);
 			in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
 			
@@ -50,43 +58,39 @@ public class Server
 					out.println("QUIT");
 					break;
 				}
-				else if("R".equals(inputLine))
+				else if(inputLine.equalsIgnoreCase("R"))
 				{
+					System.out.println("Got a message of: " + inputLine);
 					out.println(StoreService.readArrayToString("out.json"));
 				}
-				else if(inputLine.contains("{"))
+				else
 				{	
 					Scanner scn = new Scanner(new File("out.json"));
 					String oldLine = scn.nextLine();
-					oldLine = oldLine.substring(0, oldLine.length() - 1);
-					
-					PrintWriter pw = new PrintWriter("out.json");
-					
-					pw.print(oldLine + "," + inputLine + "]");
-					pw.close();
 					scn.close();
 					
+					oldLine = StoreService.readArrayToString("out.json");
+					oldLine = oldLine.substring(0, oldLine.length() - 1);
+					oldLine = oldLine + "," + inputLine + "]";
+					PrintWriter pw = new PrintWriter(new File("out.json"));
+					pw.append(oldLine);
+					pw.close();
+					
 					out.println("OK");
-				}
-				else
-				{
-					// echoes an acknowledgment back to user of the server that the line was processed correctly
-					System.out.println("Got a message of: " + inputLine);
-					out.println("OK");
+					System.out.println("-----------------------------");
+					System.out.println("A new product has been added to inventory!");
+					System.out.println("Restart the store application to update!");
+					System.out.println("-----------------------------");
 				}
 			}
 			// Exit message that Server is shutting down
 			System.out.println("Server is shutting down");
 			
-			in.close();
-			out.close();
-			clientSocket.close();
-			serverSocket.close();
+			cleanup();
 		
 		}
 		catch (IOException e)
 		{
-			e.printStackTrace();
 			System.out.println("Something went wrong with the server thread");
 		}
 	}

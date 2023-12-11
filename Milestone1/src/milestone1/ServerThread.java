@@ -3,10 +3,16 @@ package milestone1;
 
 import java.io.IOException;
 
+/**
+ * This thread runs the Server class and ensures it can run independently of the StoreFront application
+ */
 public class ServerThread extends Thread
 {
 
 	@Override
+	/**
+	 * Overridden run method for a custom thread with a set port and automatic socket/IO cleanup
+	 */
 	public void run()
 	{
 		// creates an instance of a server
@@ -20,12 +26,9 @@ public class ServerThread extends Thread
 		}
 		catch(IOException e)
 		{
-			e.printStackTrace();
-		} catch (JSONException e)
-		{
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+			System.out.println("Something went wrong trying to start the Server.");	// error message
+			System.exit(0);	// kills the program
+		} 
 	}
 	
 }

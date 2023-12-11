@@ -33,7 +33,7 @@ public class InventoryManager
 	 * @param fileName accepts the name of the file to read JSON formated SalableProducts from
 	 * @throws JSONException a custome exception to maintain encapsulation (temporary name)
 	 * @return for error code implementation (0 if no problems)
-	 * @throws IOException 
+	 * @throws JSONException this custom exception is thrown up to StoreFront for exception handling
 	 */
 	public int initialize(String fileName) throws JSONException
 	{		
@@ -42,7 +42,7 @@ public class InventoryManager
 			List<SalableProduct> list = StoreService.readFromFile(fileName);
 			this.inventory = new ArrayList<SalableProduct>(list);
 			ServerThread thread = new ServerThread();
-			thread.run();
+			thread.start();
 		} 
 		catch (JSONException e)
 		{
@@ -114,7 +114,6 @@ public class InventoryManager
 
 	/**
 	 * @return returns inventory member variable
-	 * @throws JSONException 
 	 */
 	public ArrayList<SalableProduct> getInventory()
 	{
@@ -124,8 +123,7 @@ public class InventoryManager
 		} 
 		catch (JSONException e)
 		{
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.out.println("Something went wrong fetching the inventory file.");	// error message
 		}
 		return inventory;	
 	}
