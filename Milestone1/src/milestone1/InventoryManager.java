@@ -49,10 +49,8 @@ public class InventoryManager
 			throw new JSONException(e, "");
 		}
 		
-		
-		return 0;
-		
 		// this writes all the existing products to out.json
+		
 		/*
 		 * this.inventory = new ArrayList<SalableProduct>(); addStoreProduct(new
 		 * Weapon("Sword", "Sharp, pokey", 9.99, 5, 10)); addStoreProduct(new
@@ -63,8 +61,11 @@ public class InventoryManager
 		 * addStoreProduct(new Health("Big Heart", "Pretty great!", 76.99, 13, 1));
 		 * 
 		 * SalableProduct jsonInventory[] = inventory.toArray(SalableProduct[]::new);
-		 * StoreService.saveToFile("out.json", jsonInventory, true); 
+		 * StoreService.saveToFile("out.json", jsonInventory, true);
 		 */
+		  
+		  return 0;
+		 
 	}
 	
 	/**

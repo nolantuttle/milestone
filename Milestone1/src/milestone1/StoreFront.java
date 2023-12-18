@@ -101,6 +101,7 @@ public final class StoreFront {
 		store.showMenu();	// option menu
 		Scanner scn = new Scanner(System.in);	// scn is the Scanner object for user input
 		int userIndexInput = scn.nextInt();	// this variable keeps track of the user's product selection
+		int userIndex = 0;	// this variable is the index found by comparing the ID the user gives to what the store has
 		int userQuantityInput;	// this variable keeps track of the quantity the user wants to return/receive
 		switch(userIndexInput)
 		{
@@ -120,10 +121,18 @@ public final class StoreFront {
 			
 			System.out.println("Type the ID of the item you wish to buy. (0 to exit)");
 			userIndexInput = scn.nextInt();	// gets numerical input from the user
-			int userIndex = userIndexInput - 1; // this index corrects for the actual element the user wants to retrieve since the ArrayList elements start at 0
 			
 			if(userIndexInput == 0) // case for if user wants to exit this menu
 				break;
+			
+			
+			for(int i = 0; i < store.inventoryManager.getInventory().size(); i++)
+			{
+				if(userIndexInput == store.inventoryManager.getInventory().get(i).getIdentifier())	// searches through to find right ID
+				{
+					userIndex = i;	// sets index to the correct ID item
+				}
+			}
 			
 			System.out.println("Type the quantity of product you wish to buy. ");
 			userQuantityInput = scn.nextInt();
@@ -167,7 +176,16 @@ public final class StoreFront {
 			userIndexInput = scn.nextInt(); 
 			if(userIndexInput == 0)	// case where user wants to exit the menu
 				break;
-			userIndex = userIndexInput - 1; // this index corrects for the actual element the user wants to retrieve since the ArrayList elements start at 0
+			
+			userIndex = 0;	// this is the ACTUAL index that the user wants to retrieve, found by finding correct identifier
+			
+			for(int i = 0; i < store.cart.getCart().size(); i++)
+			{
+				if(userIndexInput == store.cart.getCart().get(i).getIdentifier())	// searches through to find right ID
+				{
+					userIndex = i;	// sets index to the correct ID item
+				}
+			}
 			
 			System.out.println("-----------------------------");
 			System.out.println("Type the amount of the item you wish to return.");
@@ -257,6 +275,7 @@ public final class StoreFront {
 		case 5: 
 			storeOpen = false;
 			scn.close();
+			System.exit(0);	// kills the program
 			break;
 		
 		default:

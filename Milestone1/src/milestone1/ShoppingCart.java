@@ -48,8 +48,9 @@ public class ShoppingCart
 		SalableProduct salable = cart.get(index);
 		SalableProduct salableCopy = (SalableProduct)salable.clone();
 		
+		
 		salableCopy.setQuantity(quantity);
-		salable.setQuantity(salableCopy.getQuantity() -quantity);
+		salable.setQuantity(salable.getQuantity() - quantity);
 		return salableCopy;
 	}
 	
@@ -81,6 +82,7 @@ public class ShoppingCart
 	public int initialize()
 	{
 		this.cart = new ArrayList<SalableProduct>();
+		
 		return 0;
 		
 	}
